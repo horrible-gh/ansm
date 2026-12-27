@@ -117,6 +117,8 @@ try {
     $env:GOARCH = $target.Arch
     & go build -trimpath -buildvcs=false -ldflags ($ldflags -join " ") -o $exe ./cmd/ansm
     if ($LASTEXITCODE -ne 0) { throw "build for $($target.Arch) failed" }
+    # Binary copies must carry the project license and third-party notices.
+    Copy-Item -LiteralPath "LICENSE", "THIRD_PARTY_NOTICES.txt" -Destination $dir -Force
     $made += $exe
   }
   Remove-Item Env:GOOS, Env:GOARCH -ErrorAction SilentlyContinue
