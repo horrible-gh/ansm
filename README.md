@@ -93,3 +93,9 @@ All nine porting stages defined by the D0006 appendix are complete:
 Event Viewer reads message text from the executable referenced by `HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\NSSM\EventMessageFile`. Installation changes that value to `ansm.exe`, so ANSM's message table must also decode records written by an earlier NSSM installation. The resource therefore preserves the original message numbers and text.
 
 The recorded value is `(severity << 30) | code`. Event Viewer displays only the low 16-bit event ID (for example, 1008), while the stored lookup key is the full 32-bit value (for example, 1073742832). See `docs/T8-packaging.md` for the compatibility details.
+
+## License
+
+[MIT License](LICENSE) - Copyright (c) 2026 horrible-gh.
+
+ANSM is based on [NSSM](https://nssm.cc/), which is in the public domain. The executable also contains the Go runtime and standard library. `tools/dist.ps1` copies `LICENSE` and [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) next to each executable; ship both with every copy.
